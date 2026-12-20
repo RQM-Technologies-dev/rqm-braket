@@ -32,7 +32,7 @@ jobs:
     steps:
       - name: Verify published release identity
         id: identity
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             // Keep this read-only policy identical in guard, publish, and attach.
@@ -175,7 +175,7 @@ jobs:
       id-token: write
     steps:
       - name: Verify published release identity
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           EXPECTED_RELEASE_ID: ${{ needs.guard.outputs.release-id }}
         with:
@@ -276,7 +276,7 @@ jobs:
       contents: write
     steps:
       - name: Verify published release identity
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           EXPECTED_RELEASE_ID: ${{ needs.guard.outputs.release-id }}
         with:
